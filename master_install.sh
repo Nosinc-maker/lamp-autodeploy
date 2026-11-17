@@ -20,10 +20,10 @@ echo "[----- Inicio de la Instalación: $(date) -----]"
 
 # Comprobar si se esta ejecutando como root o con privilegios elevados
 if [ "$EUID" -ne 0 ]; then
-    echo -e "${ROJO}[ FAIL ] ${RESET}Error: Este script debe ejecutarse como root (usa sudo)."
+    echo -e "${ROJO}[ FAIL ] ${RESET} Este script debe ejecutarse con privilegios."
     exit 1
 fi
-echo -e "${VERDE}[ OK ] ${RESET}Permisos de root confirmados."
+echo -e "${VERDE}[ OK ] ${RESET}Permisos privilegiados consedidos"
 
 # Creacion del archivo tmp-folder para uso temporal y asi no saturar la ram
 mkdir -p "$TEMP_DIR"
