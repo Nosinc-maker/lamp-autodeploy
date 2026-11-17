@@ -27,4 +27,3 @@ echo -e "${VERDE}[ OK ] ${RESET}Permisos de root confirmados."
 
 # Creacion del archivo tmp-folder para uso temporal y asi no saturar la ram
 mkdir -p "$TEMP_DIR"
-test

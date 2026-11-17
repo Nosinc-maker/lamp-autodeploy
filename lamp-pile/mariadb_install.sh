@@ -3,6 +3,7 @@
 # Definir códigos de colores ANSI
 VERDE="\033[0;32m"
 ROJO="\033[0;31m"
+AMARILLO="\033[1;33m"
 RESET="\033[0m"   # Importante para restablecer el color por defecto
 
 # Ejemplos de uso
