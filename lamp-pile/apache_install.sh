@@ -35,8 +35,17 @@ echo -e "${VERDE}[ OK ] ${RESET}Paquetes Actualizados"
 # Instalacion de Apache
 
 echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando Paquetes de Apache"
-sudo apt install apache2
+sudo apt install -y apache2
 echo -e "${VERDE}[ OK ] ${RESET}Paquetes de Apache Instalados"
+
+# Comprobación de estado
+if systemctl is-active --quiet apache2; then
+    echo -e "${VERDE}[ OK ]${RESET} Estado de Apache: ACTIVO."
+    systemctl status apache2 --no-pager | grep -E "Loaded:|Active:|Main PID:"
+else
+    echo -e "${ROJO}[ FAIL ]${RESET} Estado de Apache: INACTIVO o con error."
+    exit 1
+fi
 
 echo -e "${VERDE}[ OK ] ${RESET}apache_install finalizado correctamente."
 echo "[----- Fin de la Instalación de Apache: $(date) -----]"

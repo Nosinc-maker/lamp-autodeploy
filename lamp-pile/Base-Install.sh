@@ -36,7 +36,7 @@ echo -e "${VERDE}[ OK ] ${RESET}Paquetes Actualizados"
 # Instalacion de Paquetes Necesarios
 
 echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando Paquetes Necesarios para empezar"
-sudo apt install unzip -y
+sudo apt install -y unzip
 echo -e "${VERDE}[ OK ] ${RESET}Paquetes Necesarios Instalados"
 
 echo -e "${VERDE}[ OK ] ${RESET}Base-Install finalizado correctamente."

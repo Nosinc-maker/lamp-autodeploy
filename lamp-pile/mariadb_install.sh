@@ -11,8 +11,26 @@ RESET="\033[0m"   # Importante para restablecer el color por defecto
 #echo -e "${ROJO}[-] Error: No se pudo completar la acción.${RESET}"
 
 if [ "$EUID" -ne 0 ]; then
-    echo -e "${ROJO}[ FAIL ] ${RESET}Error: Este script debe ejecutarse como root (usa sudo)."
+    echo -e "${ROJO}[ FAIL ] ${RESET} Este script debe ejecutarse con privilegios."
     exit 1
 fi
+echo -e "${VERDE}[ OK ] ${RESET}Permisos privilegiados consedidos"
 
-echo -e "${VERDE}[ OK ] ${RESET}Permisos de root confirmados."
+# Actualizacion de repositorios y actualizaciones
+
+echo -e "${AMARILLO}[ IDE ] ${RESET}Actualizado Paquetes"
+sudo apt update
+sudo apt upgrade -y
+echo -e "${VERDE}[ OK ] ${RESET}Paquetes Actualizados"
+
+# Instalacion de MariaDB
+
+echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando Paquetes de MariaDB"
+sudo apt install -y mariadb-server
+
+echo -e "${VERDE}[ OK ] ${RESET}Paquetes de MariaDB Instalados"
+
+echo -e "${VERDE}[ OK ] ${RESET}mariadb_install finalizado correctamente."
+echo "[----- Fin de la Instalación de MariaDB: $(date) -----]"
+
+exit 0
