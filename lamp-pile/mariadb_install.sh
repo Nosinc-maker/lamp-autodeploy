@@ -35,4 +35,5 @@ echo -e "${VERDE}[ OK ] ${RESET}Paquetes de MariaDB Instalados"
 echo -e "${VERDE}[ OK ] ${RESET}mariadb_install finalizado correctamente."
 echo "[----- Fin de la Instalación de MariaDB: $(date) -----]"
 
-exit 0
+exit 0ç
+...
