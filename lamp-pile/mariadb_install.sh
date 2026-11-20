@@ -6,6 +6,8 @@ ROJO="\033[0;31m"
 AMARILLO="\033[1;33m"
 RESET="\033[0m"   # Importante para restablecer el color por defecto
 
+echo "[----- Inicio de la Instalación de MariaDB: $(date) -----]"
+
 # Ejemplos de uso
 #echo -e "${VERDE}[+] ¡Operación realizada con éxito!${RESET}"
 #echo -e "${ROJO}[-] Error: No se pudo completar la acción.${RESET}"
