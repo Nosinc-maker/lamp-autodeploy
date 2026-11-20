@@ -25,6 +25,20 @@ if [ "$EUID" -ne 0 ]; then
 fi
 echo -e "${VERDE}[ OK ] ${RESET}Permisos privilegiados consedidos"
 
+# Actualizacion de repositorios y actualizaciones
+
+echo -e "${AMARILLO}[ IDE ] ${RESET}Actualizado Paquetes"
+sudo apt update
+sudo apt upgrade -y
+echo -e "${VERDE}[ OK ] ${RESET}Paquetes Actualizados"
+
 # Instalacion de Apache
 
 echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando Paquetes de Apache"
+sudo apt install apache2
+echo -e "${VERDE}[ OK ] ${RESET}Paquetes de Apache Instalados"
+
+echo -e "${VERDE}[ OK ] ${RESET}apache_install finalizado correctamente."
+echo "[----- Fin de la Instalación de Apache: $(date) -----]"
+
+exit 0
