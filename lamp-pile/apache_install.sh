@@ -38,6 +38,15 @@ echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando Paquetes de Apache"
 sudo apt install -y apache2
 echo -e "${VERDE}[ OK ] ${RESET}Paquetes de Apache Instalados"
 
+# 1. Comprobar que el binario de Apache existe y mostrar versión
+if command -v apache2 >/dev/null 2>&1; then
+    echo -e "${VERDE}[ OK ]${RESET} Binario Apache2 detectado:"
+    apache2 -v | head -n 1
+else
+    echo -e "${ROJO}[ FAIL ]${RESET} No se encontró el ejecutable apache2."
+    exit 1
+fi
+
 # Comprobación de estado
 if systemctl is-active --quiet apache2; then
     echo -e "${VERDE}[ OK ]${RESET} Estado de Apache: ACTIVO."
