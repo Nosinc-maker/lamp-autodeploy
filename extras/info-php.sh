@@ -25,3 +25,4 @@ chown www-data:www-data "$TARGET_FILE"
 chmod 644 "$TARGET_FILE"
 
 echo "Archivo creado en $TARGET_FILE"
+exit 0
