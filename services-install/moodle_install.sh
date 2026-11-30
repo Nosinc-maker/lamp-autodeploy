@@ -69,21 +69,14 @@ fi
 mkdir -p "$TEMP_DIR"
 echo -e "${AMARILLO}[ IDE ] ${RESET}Descargando Moodle en ${TEMP_DIR}"
 
-LATEST_VER=$(curl -fsSL "https://api.github.com/repos/moodle/moodle/tags" | grep -oE '"name":\s*"v[0-9]+\.[0-9]+(\.[0-9]+)?"' | sed -E 's/.*"v([0-9]+\.[0-9]+).*/\1/' | sort -V | tail -n 1)
-LATEST_VER="${LATEST_VER:-5.3}"
-BRANCH_CODE=$(echo "$LATEST_VER" | tr -d '.')
-
-MOODLE_FILE=$(curl -fsSL "https://packaging.moodle.org/stable${BRANCH_CODE}/" | grep -oE 'moodle-[0-9.]+\.tgz' | sort -V | tail -n 1)
-[ -z "$MOODLE_FILE" ] && MOODLE_FILE="moodle-${LATEST_VER}.tgz"
-
-MOODLE_URL="https://packaging.moodle.org/stable${BRANCH_CODE}/${MOODLE_FILE}"
-MOODLE_ARCHIVE="${TEMP_DIR}/${MOODLE_FILE}"
+MOODLE_URL="https://packaging.moodle.org/stable503/moodle-5.3.tgz"
+MOODLE_ARCHIVE="${TEMP_DIR}/moodle-5.3.tgz"
 
 rm -f "${TEMP_DIR}"/moodle*.tgz "${TEMP_DIR}/moodle"
 wget -q -O "$MOODLE_ARCHIVE" "$MOODLE_URL" && gzip -t "$MOODLE_ARCHIVE" || { echo -e "${ROJO}[ FAIL ] ${RESET}Descarga corrupta o fallida (${MOODLE_URL})."; exit 1; }
 tar -zxf "$MOODLE_ARCHIVE" -C "$TEMP_DIR/" || { echo -e "${ROJO}[ FAIL ] ${RESET}Error al descomprimir."; exit 1; }
 
-echo -e "${VERDE}[ OK ] ${RESET}Moodle (${MOODLE_FILE}) descargado y descomprimido en ${TEMP_DIR}/moodle"
+echo -e "${VERDE}[ OK ] ${RESET}Moodle descargado y descomprimido en ${TEMP_DIR}/moodle"
 
 # 4. Mover código a WEB_DIR y aplicar permisos (solo 755/644 en código; moodledata con www-data)
 echo -e "${AMARILLO}[ IDE ] ${RESET}Ubicando archivos y configurando permisos"
