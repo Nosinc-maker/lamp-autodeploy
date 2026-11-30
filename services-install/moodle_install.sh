@@ -93,9 +93,9 @@ echo -e "${AMARILLO}[ IDE ] ${RESET}Configurando Virtual Host de Apache para Moo
 cat <<EOF > "$VHOST_CONF"
 <VirtualHost *:80>
     ServerName moodle.autoinstall.local
-    DocumentRoot ${WEB_DIR}
+    DocumentRoot ${WEB_DIR}/public
 
-    <Directory ${WEB_DIR}>
+    <Directory ${WEB_DIR}/public>
         Require all granted
         AllowOverride All
     </Directory>
