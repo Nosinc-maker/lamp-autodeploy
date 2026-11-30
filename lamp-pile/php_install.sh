@@ -1,5 +1,8 @@
 #!/bin/bash
 
+LOG_FILE="./logs.log"
+TEMP_DIR="./tmp-folder"
+
 # Definir códigos de colores ANSI
 VERDE="\033[0;32m"
 ROJO="\033[0;31m"
