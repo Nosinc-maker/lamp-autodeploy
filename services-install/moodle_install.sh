@@ -67,8 +67,30 @@ fi
 
 # 3. Descargar y descomprimir Moodle en la carpeta temporal
 echo -e "${AMARILLO}[ IDE ] ${RESET}Descargando Moodle en ${TEMP_DIR}"
-wget -q -O "$TEMP_DIR/moodle-latest.tgz" "https://download.moodle.org/download.php/direct/moodle-latest-403.tgz"
-tar -zxf "$TEMP_DIR/moodle-latest.tgz" -C "$TEMP_DIR/"
+LATEST_PATH=$(curl -fsSL https://packaging.moodle.org/ | grep -oE 'stable[0-9]+/moodle-[0-9.]+\.tgz' | sort -V | tail -n 1)
+
+if [ -z "$LATEST_PATH" ]; then
+    echo -e "${ROJO}[ FAIL ] ${RESET}No se pudo obtener la última versión desde packaging.moodle.org."
+    exit 1
+fi
+
+MOODLE_URL="https://packaging.moodle.org/${LATEST_PATH}"
+MOODLE_ARCHIVE="$TEMP_DIR/moodle-latest.tgz"
+
+echo -e "${AMARILLO}[ IDE ] ${RESET}Descargando ${MOODLE_URL} en ${TEMP_DIR}"
+rm -f "$MOODLE_ARCHIVE" "${TEMP_DIR}/moodle"
+
+if ! wget -q -O "$MOODLE_ARCHIVE" "$MOODLE_URL" || ! gzip -t "$MOODLE_ARCHIVE"; then
+    echo -e "${ROJO}[ FAIL ] ${RESET}Error al descargar Moodle o el archivo comprimido está corrupto."
+    exit 1
+fi
+
+tar -zxf "$MOODLE_ARCHIVE" -C "$TEMP_DIR/"
+if [ $? -ne 0 ] || [ ! -d "${TEMP_DIR}/moodle" ]; then
+    echo -e "${ROJO}[ FAIL ] ${RESET}Error al descomprimir Moodle en ${TEMP_DIR}."
+    exit 1
+fi
+
 echo -e "${VERDE}[ OK ] ${RESET}Moodle descargado y descomprimido en ${TEMP_DIR}/moodle"
 
 # 4. Mover código a WEB_DIR y aplicar permisos (solo 755/644 en código; moodledata con www-data)
