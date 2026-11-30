@@ -62,5 +62,11 @@ for script in "${SCRIPTS_REQUERIDOS[@]}"; do
     echo "--------------------------------------------------"
 done
 
+# Limpiar carpeta temporal
+if [ -d "$TEMP_DIR" ]; then
+    rm -rf "$TEMP_DIR"
+    echo -e "${VERDE}[ OK ] ${RESET}Carpeta temporal '${TEMP_DIR}' eliminada."
+fi
+
 echo -e "${VERDE}[ OK ]${RESET} Despliegue completado sin errores aparentes"
 echo "=========================================="
