@@ -32,7 +32,8 @@ echo -e "${AMARILLO}[ IDE ] ${RESET}Instalando PHP y extensiones necesarias"
 sudo apt install -y php libapache2-mod-php php-mysql
 sudo apt install -y php-curl php-gd php-mbstring php-xml php-zip php-intl
 # extension extra para moodle
-sudo apt install -y php-soap php-opcache
+sudo apt install -y php-opcache
+sudo apt install -y php8.5-soap
 
 # Comprobar que PHP está disponible y mostrar versión
 if command -v php >/dev/null 2>&1; then
